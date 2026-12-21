@@ -1,0 +1,143 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Ticks from '../../components/Ticks.astro';
+import { ALL_TAGS, ALL_TYPES, RESEARCH_ITEMS } from '../../data/research';
+
+const researchThumbs: Record<string, string> = {
+  'qfit-at-scale': '/assets/images/research/research-1.png',
+  'bandicoot-prism-blog-2': '/assets/images/research/research-2.jpg',
+  goodvibes: '/assets/images/research/research-3.png',
+  'year-one-of-diffuse': '/assets/images/research/research-4.png',
+  'mindful-of-the-md-model': '/assets/images/research/research-5.png',
+  mdx2: '/assets/images/research/research-6.png',
+  'reproducibility-stack': '/assets/images/research/research-7.png',
+};
+---
+
+<BaseLayout title="Research | Prism">
+  <section class="relative overflow-hidden bg-surface-50 pt-36 pb-16 lg:pt-44 lg:pb-20">
+    <Ticks class="absolute right-0 top-0 h-[340px] w-[360px] text-purple-500/45" origin="top-right" scale={1.15} fade={0.92} />
+    <div class="page-container relative z-10">
+      <div class="page-grid gap-y-8 items-start">
+        <div class="col-span-4 lg:col-span-7">
+          <h1 class="font-display text-[clamp(48px,6.4vw,88px)] font-normal leading-[0.98] tracking-[-0.04em] text-ink-700">
+            Research
+          </h1>
+        </div>
+        <div class="col-span-4 lg:col-span-4 lg:col-start-9 space-y-5 text-[15px] leading-[1.6] text-ink-600/85">
+          <p>
+            Prism shares Astera Institute’s commitment to radical transparency. By publishing our work as it happens, we aim to maximize its potential for broad impact and reuse.
+          </p>
+          <p>
+            All of our research outputs are completely open, exist outside of traditional scientific journals, and aim to be FAIR: Findable, Accessible, Interoperable, and Reusable.
+          </p>
+          <p>
+            Explore the{' '}
+            <a
+              href="https://diffuse.science/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-purple-600 underline decoration-purple-300 underline-offset-3 hover:decoration-purple-600"
+            >
+              DiffUSE Logbook →
+            </a>
+          </p>
+        </div>
+      </div>
+
+      <!-- Dashed Filter Bar -->
+      <div class="hairline-dashed mt-14 pt-7 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex flex-wrap items-center gap-3">
+          <label class="inline-flex items-center gap-2 rounded-lg border border-ink-700/10 bg-white px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.07em] text-ink-700 shadow-xs">
+            <span class="text-ink-400">RESEARCH AREA</span>
+            <select id="filter-area" class="bg-transparent outline-none cursor-pointer text-ink-700">
+              <option value="">All</option>
+              {ALL_TAGS.map((tag) => <option value={tag}>{tag}</option>)}
+            </select>
+          </label>
+          <label class="inline-flex items-center gap-2 rounded-lg border border-ink-700/10 bg-white px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.07em] text-ink-700 shadow-xs">
+            <span class="text-ink-400">TYPE</span>
+            <select id="filter-type" class="bg-transparent outline-none cursor-pointer text-ink-700">
+              <option value="">All</option>
+              {ALL_TYPES.map((t) => <option value={t}>{t}</option>)}
+            </select>
+          </label>
+        </div>
+        <span id="filter-count" class="font-mono text-[11px] uppercase tracking-[0.08em] text-ink-600">
+          {RESEARCH_ITEMS.length} ITEMS · RSS
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-surface-50 pb-24">
+    <div class="page-container">
+      <div id="research-list" class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
+        {RESEARCH_ITEMS.map((item) => {
+          const thumb = researchThumbs[item.slug];
+          return (
+            <article
+              data-research-card
+              data-tags={item.tags.join('|')}
+              data-type={item.type}
+              class="group overflow-hidden rounded-2xl border border-ink-700/10 bg-white transition-all duration-300 hover:border-purple-300 hover:shadow-lg"
+            >
+              {thumb && (
+                <a href={`/research/${item.slug}`} class="block aspect-[16/9] w-full overflow-hidden bg-purple-50">
+                  <img
+                    src={thumb}
+                    alt={item.title}
+                    class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                    loading="lazy"
+                  />
+                </a>
+              )}
+              <div class="p-6 lg:p-7">
+                <div class="mb-3 flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.08em] text-ink-400">
+                  <span class="text-purple-600">{item.tags[0]} · {item.date}</span>
+                  <span class="rounded border border-ink-700/12 bg-surface-50 px-2 py-0.5 text-ink-600">{item.type}</span>
+                </div>
+                <h2 class="text-[22px] font-medium leading-[1.24] tracking-[-0.02em] text-ink-700 group-hover:text-purple-600 transition-colors">
+                  <a href={`/research/${item.slug}`}>{item.title}</a>
+                </h2>
+                <p class="mt-2.5 text-[15px] leading-relaxed text-ink-600/80">
+                  {item.summary}
+                </p>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  function setupResearchFilters() {
+    const areaEl = document.getElementById('filter-area') as HTMLSelectElement | null;
+    const typeEl = document.getElementById('filter-type') as HTMLSelectElement | null;
+    const countEl = document.getElementById('filter-count');
+    const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-research-card]'));
+
+    const apply = () => {
+      const area = areaEl?.value ?? '';
+      const type = typeEl?.value ?? '';
+      let visible = 0;
+      for (const card of cards) {
+        const tags = (card.dataset.tags ?? '').split('|');
+        const matchArea = !area || tags.includes(area);
+        const matchType = !type || card.dataset.type === type;
+        const show = matchArea && matchType;
+        card.classList.toggle('hidden', !show);
+        if (show) visible++;
+      }
+      if (countEl) countEl.textContent = `${visible} ITEMS · RSS`;
+    };
+
+    areaEl?.addEventListener('change', apply);
+    typeEl?.addEventListener('change', apply);
+  }
+
+  setupResearchFilters();
+  document.addEventListener('astro:after-swap', setupResearchFilters);
+</script>

@@ -1,0 +1,84 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import SticksCurtain from '../components/SticksCurtain.astro';
+import { SITE } from '../data/site';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  darkHeader?: boolean;
+}
+
+const {
+  title = SITE.title,
+  description = SITE.description,
+  darkHeader = false,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/png" href="/assets/images/brand/favicon.png" />
+    <meta property="og:image" content="/assets/images/brand/og-image.jpg" />
+    <link rel="preload" href="/assets/fonts/lay-grotesk/LayGrotesk-Regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/fonts/lay-grotesk/LayGrotesk-Medium.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/fonts/ft-polar-mono/FTPolarMono-Regular.woff2" as="font" type="font/woff2" crossorigin />
+    <ClientRouter />
+  </head>
+  <body class={darkHeader ? 'bg-[#1a1c26] text-white' : 'bg-surface-50 text-ink-700'}>
+    <SticksCurtain />
+    <SiteHeader dark={darkHeader} />
+    <main>
+      <slot />
+    </main>
+    <SiteFooter />
+
+    <script>
+      import Lenis from 'lenis';
+
+      let lenis: Lenis | null = null;
+      let rafId = 0;
+
+      function startLenis() {
+        if (document.documentElement.hasAttribute('data-reduce-motion')) return;
+        lenis?.destroy();
+        lenis = new Lenis({
+          duration: 1.05,
+          easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+          smoothWheel: true,
+        });
+        const raf = (time: number) => {
+          lenis?.raf(time);
+          rafId = requestAnimationFrame(raf);
+        };
+        cancelAnimationFrame(rafId);
+        rafId = requestAnimationFrame(raf);
+      }
+
+      startLenis();
+
+      document.addEventListener('astro:before-preparation', (ev) => {
+        const curtain = document.getElementById('site-curtain') as (HTMLElement & { cover?: () => Promise<void> }) | null;
+        if (!curtain?.cover) return;
+        const originalLoader = (ev as unknown as { loader: () => Promise<void> }).loader;
+        (ev as unknown as { loader: () => Promise<void> }).loader = async () => {
+          await Promise.all([curtain.cover!(), originalLoader()]);
+        };
+      });
+
+      document.addEventListener('astro:after-swap', () => {
+        startLenis();
+        const curtain = document.getElementById('site-curtain') as (HTMLElement & { reveal?: () => Promise<void> }) | null;
+        void curtain?.reveal?.();
+      });
+    </script>
+  </body>
+</html>

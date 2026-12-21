@@ -1,0 +1,42 @@
+---
+interface Props {
+  class?: string;
+  opacity?: number;
+  interactive?: boolean;
+  label?: string;
+  objectPosition?: string;
+}
+
+const {
+  class: className = '',
+  opacity = 1,
+  interactive = false,
+  label = 'HOLD',
+  objectPosition = '50% 50%',
+} = Astro.props;
+---
+
+<glowing-sticks
+  class={className}
+  data-opacity={opacity}
+  data-interactive={interactive ? '' : undefined}
+>
+  <canvas
+    data-sticks-canvas
+    class="h-full w-full block"
+    style={`object-position: ${objectPosition};`}
+    aria-hidden="true"
+  />
+  {interactive && (
+    <span
+      data-sticks-label
+      class="pointer-events-none absolute top-0 left-0 -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/25 bg-[#1a1c26]/75 px-3 py-1 font-mono text-[10px] tracking-[0.12em] uppercase text-white backdrop-blur-md"
+    >
+      {label}
+    </span>
+  )}
+</glowing-sticks>
+
+<script>
+  import '../scripts/glowing-sticks';
+</script>

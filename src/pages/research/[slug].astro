@@ -1,0 +1,157 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { RESEARCH_ITEMS, type ResearchItem } from '../../data/research';
+import { PEOPLE } from '../../data/people';
+
+export function getStaticPaths() {
+  return RESEARCH_ITEMS.map((item) => ({
+    params: { slug: item.slug },
+    props: { item },
+  }));
+}
+
+interface Props {
+  item: ResearchItem;
+}
+
+const { item } = Astro.props;
+const author = PEOPLE.find((p) => p.slug === item.authorSlug);
+const researchThumbs: Record<string, string> = {
+  'qfit-at-scale': '/assets/images/research/research-1.png',
+  'bandicoot-prism-blog-2': '/assets/images/research/research-2.jpg',
+  goodvibes: '/assets/images/research/research-3.png',
+  'year-one-of-diffuse': '/assets/images/research/research-4.png',
+  'mindful-of-the-md-model': '/assets/images/research/research-5.png',
+  mdx2: '/assets/images/research/research-6.png',
+  'reproducibility-stack': '/assets/images/research/research-7.png',
+};
+const heroImg = researchThumbs[item.slug];
+---
+
+<BaseLayout title={`${item.title} | Prism`}>
+  <article class="bg-surface-50 pt-36 pb-24 lg:pt-44 lg:pb-32">
+    <div class="page-container">
+      <a href="/research" class="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.08em] text-ink-400 hover:text-purple-600 transition-colors">
+        <span>←</span>
+        <span>Back to Research</span>
+      </a>
+
+      <div class="mt-8 flex flex-wrap items-center gap-2.5">
+        {item.tags.map((tag) => (
+          <span class="rounded-md bg-purple-100/80 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.08em] text-purple-700">
+            {tag}
+          </span>
+        ))}
+        <span class="rounded-md border border-ink-700/15 bg-white px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.08em] text-ink-600">
+          {item.type}
+        </span>
+      </div>
+
+      <h1 class="font-display mt-6 max-w-[920px] text-[clamp(34px,5vw,66px)] font-normal leading-[1.04] tracking-[-0.035em] text-ink-700">
+        {item.title}
+      </h1>
+
+      <div class="mt-6 flex flex-wrap items-center gap-4 font-mono text-[11px] uppercase tracking-[0.08em] text-ink-400">
+        <span>{item.date}</span>
+        <span>·</span>
+        <span>{item.readingTime}</span>
+        {item.doi && (
+          <>
+            <span>·</span>
+            <span>DOI: {item.doi}</span>
+          </>
+        )}
+      </div>
+
+      {heroImg && (
+        <div class="mt-10 overflow-hidden rounded-2xl border border-ink-700/10 bg-white">
+          <img src={heroImg} alt={item.title} class="h-auto w-full object-cover max-h-[520px]" />
+        </div>
+      )}
+
+      <div class="hairline-dashed mt-12 pt-12">
+        <div class="page-grid gap-y-12">
+          <aside class="col-span-4 lg:col-span-3">
+            <div class="lg:sticky lg:top-28 space-y-8">
+              <div>
+                <div class="mb-3 font-mono text-[10px] uppercase tracking-[0.12em] text-ink-400">
+                  Written by
+                </div>
+                <a href={`/people/${item.authorSlug}`} class="group inline-flex items-center gap-3">
+                  {author?.photo ? (
+                    <img
+                      src={author.photo}
+                      alt={item.authorName}
+                      class="h-11 w-11 rounded-full object-cover object-top border border-ink-700/10"
+                    />
+                  ) : (
+                    <div class="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-purple-600 to-purple-400 font-mono text-xs text-white">
+                      {item.authorName.split(' ').map((p) => p[0]).join('')}
+                    </div>
+                  )}
+                  <div>
+                    <div class="text-[15px] font-medium text-ink-700 transition-colors group-hover:text-purple-600">
+                      {item.authorName}
+                    </div>
+                    <div class="text-[12px] text-ink-400">{item.authorRole}</div>
+                  </div>
+                </a>
+              </div>
+
+              <div>
+                <div class="mb-3 font-mono text-[10px] uppercase tracking-[0.12em] text-ink-400">
+                  Share
+                </div>
+                <button
+                  type="button"
+                  id="copy-link-btn"
+                  class="btn-action-light w-full justify-between cursor-pointer"
+                >
+                  <span>Copy link</span>
+                  <span class="arrow-badge" aria-hidden="true">↗</span>
+                </button>
+              </div>
+
+              {item.externalUrl && (
+                <a
+                  href={item.externalUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-prism-rect w-full justify-center"
+                >
+                  <span>Full Paper</span>
+                  <span>↗</span>
+                </a>
+              )}
+            </div>
+          </aside>
+
+          <div class="col-span-4 lg:col-span-8 lg:col-start-5 rich-text">
+            <p class="text-[21px] leading-[1.52] text-ink-700 font-normal">
+              {item.summary}
+            </p>
+            {item.body.map((para) => <p>{para}</p>)}
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+</BaseLayout>
+
+<script>
+  function setupCopyBtn() {
+    const btn = document.getElementById('copy-link-btn');
+    btn?.addEventListener('click', async () => {
+      const label = btn.querySelector('span');
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        if (label) label.textContent = 'Copied!';
+        setTimeout(() => { if (label) label.textContent = 'Copy link'; }, 1800);
+      } catch {
+        if (label) label.textContent = 'Copy failed';
+      }
+    });
+  }
+  setupCopyBtn();
+  document.addEventListener('astro:after-swap', setupCopyBtn);
+</script>

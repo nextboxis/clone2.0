@@ -1,0 +1,103 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Ticks from '../components/Ticks.astro';
+import AnimatedReveal from '../components/AnimatedReveal.astro';
+
+const whyNow = [
+  { num: '01', title: 'Experimental signal breakthrough', text: 'Room-temperature diffuse scattering and single-particle CryoEM now preserve correlated motions at unprecedented resolution.' },
+  { num: '02', title: 'Compute & generative modeling', text: 'Physics-informed neural architectures can finally learn from calibrated structural ensembles rather than single static models.' },
+  { num: '03', title: 'Open reproducible infrastructure', text: 'Standardized schemas and cloud pipelines let independent labs compound progress rather than rebuilding isolated tooling.' },
+];
+
+const possible = [
+  { title: 'More precise drug design', body: 'Target transient functional pockets to achieve selectivity across closely related protein families.' },
+  { title: 'Predicting disease mutations', body: 'Interpret clinically ambiguous variants by measuring how they shift conformational populations.' },
+  { title: 'Engineering protein dynamics', body: 'Design responsive enzymes, switches, and biosensors from first principles of molecular motion.' },
+];
+---
+
+<BaseLayout title="About | Prism">
+  <section class="relative overflow-hidden bg-surface-50 pt-36 pb-16 lg:pt-44 lg:pb-20">
+    <Ticks class="absolute right-0 top-0 h-[340px] w-[360px] text-purple-500/45" origin="top-right" scale={1.15} fade={0.92} />
+    <div class="page-container relative z-10">
+      <h1 class="font-display text-[clamp(48px,6.4vw,88px)] font-normal leading-[0.98] tracking-[-0.04em] text-ink-700">
+        About <span class="prism-gradient-text font-medium">Prism</span>
+      </h1>
+      <div class="hairline-dashed mt-14" />
+    </div>
+  </section>
+
+  <section class="bg-surface-50 py-14 lg:py-20">
+    <div class="page-container">
+      <div class="page-grid gap-y-12">
+        <div class="col-span-4 flex flex-col justify-between gap-12">
+          <div><span class="eyebrow-chip">CORE PRINCIPLES</span></div>
+          <p class="max-w-[300px] text-[15px] leading-[1.6] text-ink-600/85">
+            Prism is building this foundation openly, empowering all scientists to use this data immediately to discover new biology.
+          </p>
+        </div>
+        <div class="col-span-4 lg:col-span-8">
+          <h2 class="font-display text-[clamp(30px,4vw,52px)] font-normal leading-[1.08] tracking-[-0.03em] text-ink-700">
+            We are building the foundation to make protein motion{' '}
+            <span class="prism-gradient-text font-medium">measurable, predictable, and actionable.</span>
+          </h2>
+          <div class="mt-14 divide-y divide-ink-700/12 border-t border-ink-700/12">
+            {[
+              { title: 'Building open, usable tools and methods', body: 'We are openly building the methods, tools, and technologies to make protein motion measurable, actionable, and predictable.' },
+              { title: 'Full-stack scientific rigor', body: 'Data collection, modeling, encoding, and biological validation must be engineered together to eliminate loss at interfaces.' },
+              { title: 'FAIR infrastructure from day one', body: 'Every output is structured to be Findable, Accessible, Interoperable, and Reusable across labs and ML systems.' },
+            ].map((item) => (
+              <div class="grid grid-cols-1 gap-4 py-8 sm:grid-cols-12">
+                <h3 class="sm:col-span-5 text-[21px] font-medium leading-snug text-ink-700">{item.title}</h3>
+                <p class="sm:col-span-7 text-[16px] leading-relaxed text-ink-600/80">{item.body}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-[#1a1c26] py-20 text-white lg:py-28">
+    <div class="page-container">
+      <div class="page-grid gap-y-10">
+        <div class="col-span-4"><span class="eyebrow-chip eyebrow-chip-dark">WHY NOW?</span></div>
+        <div class="col-span-4 lg:col-span-8 divide-y divide-white/15 border-y border-white/15">
+          {whyNow.map((item) => (
+            <AnimatedReveal class="flex flex-col gap-3 py-7 sm:flex-row sm:items-baseline sm:gap-8">
+              <span class="font-mono text-[12px] text-purple-200">{item.num}</span>
+              <div>
+                <h3 class="text-[22px] font-medium tracking-[-0.02em]">{item.title}</h3>
+                <p class="mt-2 text-[16px] leading-relaxed text-white/75">{item.text}</p>
+              </div>
+            </AnimatedReveal>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-surface-50 py-20 lg:py-28">
+    <div class="page-container">
+      <div class="page-grid gap-y-10">
+        <div class="col-span-4"><span class="eyebrow-chip">WHY COORDINATED?</span></div>
+        <div class="col-span-4 lg:col-span-8">
+          <h2 class="font-display text-[clamp(28px,3.4vw,44px)] font-normal tracking-[-0.03em] text-ink-700">
+            Progress is lost at the interfaces.
+          </h2>
+          <p class="mt-5 max-w-[680px] text-[18px] leading-[1.6] text-ink-600/80">
+            Isolated labs optimize one stage of structural biology while losing critical information at handoffs between instruments, software formats, and modeling pipelines. Prism coordinates the entire stack under one roof.
+          </p>
+          <div class="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
+            {possible.map((card) => (
+              <div class="rounded-2xl border border-ink-700/10 bg-white p-6">
+                <h3 class="text-[20px] font-medium text-ink-700">{card.title}</h3>
+                <p class="mt-2.5 text-[15px] leading-relaxed text-ink-600/80">{card.body}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

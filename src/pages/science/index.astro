@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Ticks from '../../components/Ticks.astro';
+import { SCIENCE_AREAS } from '../../data/science';
+---
+
+<BaseLayout title="Our Science | Prism">
+  <section class="relative overflow-hidden bg-surface-50 pt-36 pb-20 lg:pt-44 lg:pb-24">
+    <Ticks class="absolute right-0 top-0 h-[340px] w-[360px] text-purple-500/45" origin="top-right" scale={1.15} fade={0.92} />
+    <div class="page-container relative z-10">
+      <div class="page-grid gap-y-8 items-start">
+        <div class="col-span-4"><span class="eyebrow-chip">OUR SCIENCE</span></div>
+        <div class="col-span-4 lg:col-span-8">
+          <h1 class="font-display max-w-[780px] text-[clamp(44px,6.4vw,88px)] font-normal leading-[0.98] tracking-[-0.04em] text-ink-700">
+            Revealing the Dynamics <span class="prism-gradient-text font-medium">of Life</span>
+          </h1>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-[#1a1c26] py-20 text-white lg:py-28">
+    <div class="page-container">
+      <p class="font-display max-w-[1000px] text-[clamp(28px,3.6vw,48px)] font-normal leading-[1.12] tracking-[-0.03em] text-white/95 mb-16">
+        The era of static structure prediction has arrived. But static structures don’t tell us what proteins actually do — motion does.
+      </p>
+      <div class="eyebrow-chip eyebrow-chip-dark mb-10">FOUR FOCUS AREAS</div>
+      <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+        {SCIENCE_AREAS.map((area) => (
+          <a
+            href={`/science/${area.slug}`}
+            class="group relative overflow-hidden rounded-[20px] border border-white/12 bg-[#14151c] p-8 lg:p-10 transition-all duration-300 hover:border-purple-400/50 hover:-translate-y-0.5"
+          >
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-[12px] text-purple-300">{area.num}</span>
+              <span class="font-mono text-[11px] uppercase tracking-[0.08em] text-white/50 group-hover:text-purple-200 transition-colors">
+                Explore →
+              </span>
+            </div>
+            <h2 class="mt-8 text-[28px] font-medium leading-[1.15] tracking-[-0.025em] lg:text-[32px]">
+              {area.title}
+            </h2>
+            <p class="mt-4 text-[16px] leading-[1.6] text-white/75">{area.summary}</p>
+            <div class="mt-7 flex flex-wrap gap-2">
+              {area.chips.map((chip) => (
+                <span class="rounded-full border border-white/15 bg-white/5 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.07em] text-white/70">
+                  {chip}
+                </span>
+              ))}
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

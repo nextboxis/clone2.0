@@ -1,0 +1,65 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Ticks from '../components/Ticks.astro';
+import { OPEN_ROLES } from '../data/careers';
+---
+
+<BaseLayout title="Careers | Prism">
+  <section class="relative overflow-hidden bg-surface-50 pt-36 pb-16 lg:pt-44 lg:pb-20">
+    <Ticks class="absolute right-0 top-0 h-[340px] w-[360px] text-purple-500/45" origin="top-right" scale={1.15} fade={0.92} />
+    <div class="page-container relative z-10">
+      <h1 class="font-display text-[clamp(48px,6.4vw,88px)] font-normal leading-[0.98] tracking-[-0.04em] text-ink-700">
+        Work <span class="prism-gradient-text font-medium">with us</span>
+      </h1>
+      <div class="hairline-dashed mt-14 mb-16" />
+      <div class="page-grid gap-y-8">
+        <div class="col-span-4"><span class="eyebrow-chip">CAREERS</span></div>
+        <div class="col-span-4 lg:col-span-8">
+          <p class="font-display max-w-[680px] text-[clamp(28px,3.6vw,44px)] font-normal leading-[1.1] tracking-[-0.025em] text-ink-700">
+            We’re hiring! Prism is looking for scientists passionate about making{' '}
+            <span class="prism-gradient-text font-medium">protein motion visible, measurable, and usable.</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-white py-16 lg:py-24">
+    <div class="page-container">
+      <div class="overflow-x-auto">
+        <table class="w-full min-w-[640px] border-collapse text-left">
+          <thead>
+            <tr class="border-b border-ink-700/15 font-mono text-[10px] uppercase tracking-[0.12em] text-ink-400">
+              <th class="py-4 pr-6 font-normal">Position</th>
+              <th class="py-4 px-6 font-normal">Department</th>
+              <th class="py-4 pl-6 font-normal text-right">Location</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-ink-700/10">
+            {OPEN_ROLES.map((role) => (
+              <tr class="group transition-colors hover:bg-purple-50/50">
+                <td class="py-6 pr-6">
+                  <a
+                    href={role.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-2 text-[20px] font-medium text-ink-700 transition-colors group-hover:text-purple-600"
+                  >
+                    <span>{role.title}</span>
+                    <span class="text-sm opacity-60 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5">↗</span>
+                  </a>
+                </td>
+                <td class="py-6 px-6 font-mono text-[11px] uppercase tracking-[0.08em] text-ink-500">
+                  {role.department}
+                </td>
+                <td class="py-6 pl-6 text-right font-mono text-[11px] uppercase tracking-[0.08em] text-ink-500">
+                  {role.location}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

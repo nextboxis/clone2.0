@@ -1,0 +1,19 @@
+---
+interface Props {
+  class?: string;
+  driven?: boolean;
+}
+
+const { class: className = '', driven = false } = Astro.props;
+---
+
+<reading-text
+  class={`block ${className}`}
+  data-driven={driven ? '' : undefined}
+>
+  <span data-reading-text><slot /></span>
+</reading-text>
+
+<script>
+  import '../scripts/reading-text';
+</script>

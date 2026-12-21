@@ -1,0 +1,208 @@
+---
+import PrismLogo from './PrismLogo.astro';
+import { SCIENCE_LINKS, SITE } from '../data/site';
+
+interface Props {
+  dark?: boolean;
+}
+
+const { dark = false } = Astro.props;
+const currentPath = Astro.url.pathname;
+const isActive = (prefix: string) => currentPath.startsWith(prefix);
+---
+
+<header class="fixed top-0 left-0 right-0 z-50 px-4 py-4 lg:px-12 lg:py-5 pointer-events-none">
+  <div class="mx-auto flex max-w-[1440px] items-center justify-between">
+    <!-- Flat unboxed brand logo (matches live prismscience.org) -->
+    <a
+      href="/"
+      aria-label="Prism"
+      class={`pointer-events-auto inline-flex items-center transition-opacity hover:opacity-80 ${
+        dark ? 'text-white' : 'text-ink-700'
+      }`}
+    >
+      <PrismLogo height={30} squareColor="#9763ff" />
+    </a>
+
+    <!-- Rounded-rectangle floating glass nav bar (matches live prismscience.org) -->
+    <nav
+      aria-label="Primary"
+      class={`pointer-events-auto hidden lg:flex items-center gap-1 rounded-[10px] p-1.5 pl-2.5 ${
+        dark ? 'nav-bar-dark text-white' : 'nav-bar-light text-ink-700'
+      }`}
+    >
+      <a
+        href="/about"
+        class={`rounded-[7px] px-3.5 py-2.5 font-mono text-[11px] uppercase tracking-[0.07em] transition-colors ${
+          isActive('/about')
+            ? dark
+              ? 'bg-white/15 text-purple-200 shadow-sm'
+              : 'bg-white text-purple-600 shadow-sm'
+            : dark
+              ? 'text-white/80 hover:text-white'
+              : 'text-ink-700 hover:text-purple-600'
+        }`}
+      >
+        About
+      </a>
+
+      <!-- Our Science Dropdown -->
+      <div class="relative" data-nav-dropdown>
+        <button
+          type="button"
+          data-dropdown-trigger
+          aria-expanded="false"
+          class={`inline-flex items-center gap-2 rounded-[7px] px-3.5 py-2.5 font-mono text-[11px] uppercase tracking-[0.07em] transition-colors cursor-pointer ${
+            isActive('/science')
+              ? dark
+                ? 'bg-white/15 text-purple-200 shadow-sm'
+                : 'bg-white text-purple-600 shadow-sm'
+              : dark
+                ? 'text-white/80 hover:text-white'
+                : 'text-ink-700 hover:text-purple-600'
+          }`}
+        >
+          <span>Our Science</span>
+          <svg
+            data-dropdown-chevron
+            class="h-3 w-3 transition-transform duration-200"
+            viewBox="0 0 12 12"
+            fill="none"
+          >
+            <path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+
+        <div
+          data-dropdown-panel
+          class={`absolute left-1/2 top-full mt-3 w-[320px] -translate-x-1/2 rounded-xl border p-2 opacity-0 pointer-events-none translate-y-1 transition-all duration-200 ${
+            dark
+              ? 'border-white/15 bg-[#1a1c26]/95 text-white shadow-2xl backdrop-blur-xl'
+              : 'border-ink-700/10 bg-white/96 text-ink-700 shadow-xl backdrop-blur-xl'
+          }`}
+        >
+          {SCIENCE_LINKS.map((item) => (
+            <a
+              href={item.href}
+              class={`block rounded-lg px-3.5 py-2.5 transition-colors ${
+                dark ? 'hover:bg-white/10' : 'hover:bg-purple-50'
+              }`}
+            >
+              <div class="font-mono text-[11px] uppercase tracking-[0.07em] text-purple-500">
+                {item.label}
+              </div>
+              <div class={`mt-0.5 text-[13px] leading-snug ${dark ? 'text-white/65' : 'text-ink-400'}`}>
+                {item.desc}
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+
+      {[
+        { label: 'Research', href: '/research' },
+        { label: 'People', href: '/people' },
+        { label: 'Open roles', href: '/careers' },
+      ].map((link) => (
+        <a
+          href={link.href}
+          class={`rounded-[7px] px-3.5 py-2.5 font-mono text-[11px] uppercase tracking-[0.07em] transition-colors ${
+            isActive(link.href)
+              ? dark
+                ? 'bg-white/15 text-purple-200 shadow-sm'
+                : 'bg-white text-purple-600 shadow-sm'
+              : dark
+                ? 'text-white/80 hover:text-white'
+                : 'text-ink-700 hover:text-purple-600'
+          }`}
+        >
+          {link.label}
+        </a>
+      ))}
+
+      <a
+        href={`mailto:${SITE.email}`}
+        class={`ml-1.5 inline-flex items-center gap-2 rounded-[7px] px-5 py-2.5 font-mono text-[11px] uppercase tracking-[0.07em] text-white transition-all hover:brightness-110 ${
+          dark
+            ? 'border border-white/15 bg-white/10 hover:bg-white/15'
+            : 'bg-gradient-to-br from-[#7b49ff] to-[#4b31a2] shadow-sm'
+        }`}
+      >
+        <span>Contact</span>
+        <span aria-hidden="true">↗</span>
+      </a>
+    </nav>
+
+    <!-- Mobile Menu Toggle -->
+    <button
+      type="button"
+      data-mobile-toggle
+      aria-label="Toggle navigation menu"
+      class={`pointer-events-auto lg:hidden inline-flex h-10 w-10 items-center justify-center rounded-lg ${
+        dark ? 'nav-bar-dark text-white' : 'nav-bar-light text-ink-700'
+      }`}
+    >
+      <svg class="h-4 w-4" viewBox="0 0 18 18" fill="none">
+        <path d="M2 5.5H16M2 12.5H16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Mobile Drawer -->
+  <div
+    data-mobile-drawer
+    class="pointer-events-auto fixed inset-x-4 top-[72px] hidden flex-col gap-1 rounded-xl border border-ink-700/10 bg-white/96 p-3 text-ink-700 shadow-2xl backdrop-blur-xl lg:hidden"
+  >
+    <a href="/about" class="rounded-lg px-4 py-3 font-mono text-xs uppercase tracking-[0.08em] hover:bg-purple-50">About</a>
+    <a href="/science" class="rounded-lg px-4 py-3 font-mono text-xs uppercase tracking-[0.08em] hover:bg-purple-50">Our Science</a>
+    <div class="ml-4 flex flex-col gap-0.5 border-l border-purple-200 pl-3">
+      {SCIENCE_LINKS.slice(1).map((item) => (
+        <a href={item.href} class="rounded-md px-2 py-1.5 text-sm text-ink-600 hover:text-purple-600">{item.label}</a>
+      ))}
+    </div>
+    <a href="/research" class="rounded-lg px-4 py-3 font-mono text-xs uppercase tracking-[0.08em] hover:bg-purple-50">Research</a>
+    <a href="/people" class="rounded-lg px-4 py-3 font-mono text-xs uppercase tracking-[0.08em] hover:bg-purple-50">People</a>
+    <a href="/careers" class="rounded-lg px-4 py-3 font-mono text-xs uppercase tracking-[0.08em] hover:bg-purple-50">Open roles</a>
+    <a href={`mailto:${SITE.email}`} class="btn-prism-rect mt-2 justify-center">Contact ↗</a>
+  </div>
+</header>
+
+<script>
+  function setupHeader() {
+    const dropdown = document.querySelector('[data-nav-dropdown]');
+    const trigger = dropdown?.querySelector('[data-dropdown-trigger]');
+    const panel = dropdown?.querySelector('[data-dropdown-panel]');
+    const chevron = dropdown?.querySelector<SVGElement>('[data-dropdown-chevron]');
+
+    let open = false;
+    const setOpen = (next: boolean) => {
+      open = next;
+      trigger?.setAttribute('aria-expanded', String(open));
+      if (panel) {
+        panel.classList.toggle('opacity-0', !open);
+        panel.classList.toggle('pointer-events-none', !open);
+        panel.classList.toggle('translate-y-1', !open);
+      }
+      if (chevron) chevron.style.transform = open ? 'rotate(180deg)' : '';
+    };
+
+    trigger?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setOpen(!open);
+    });
+
+    document.addEventListener('click', (e) => {
+      if (open && dropdown && !dropdown.contains(e.target as Node)) setOpen(false);
+    });
+
+    const toggle = document.querySelector('[data-mobile-toggle]');
+    const drawer = document.querySelector('[data-mobile-drawer]');
+    toggle?.addEventListener('click', () => {
+      drawer?.classList.toggle('hidden');
+      drawer?.classList.toggle('flex');
+    });
+  }
+
+  setupHeader();
+  document.addEventListener('astro:after-swap', setupHeader);
+</script>

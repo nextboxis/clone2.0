@@ -1,0 +1,359 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProteinHero from '../components/ProteinHero.astro';
+import ReadingText from '../components/ReadingText.astro';
+import GlowingSticks from '../components/GlowingSticks.astro';
+import PipelineDiagram from '../components/PipelineDiagram.astro';
+import AnimatedReveal from '../components/AnimatedReveal.astro';
+import Ticks from '../components/Ticks.astro';
+import { RESEARCH_ITEMS } from '../data/research';
+
+const featuredMain = RESEARCH_ITEMS[0];
+const featuredSecondary = RESEARCH_ITEMS.slice(1, 4);
+
+const problemQuestions = [
+  { num: '01', text: "Why can we predict a protein's fold but not whether a mutation will break it?" },
+  { num: '02', text: 'Why can we design a binder, but not an enzyme?' },
+  { num: '03', text: 'Why is drug specificity harder than affinity?' },
+];
+
+const capabilities = [
+  {
+    title: 'Predict',
+    body: 'Move beyond static folds to predict how mutations, ligands, and environments shift conformational populations.',
+  },
+  {
+    title: 'Design',
+    body: 'Discover and drug transient functional pockets that remain invisible in single averaged crystal structures.',
+  },
+  {
+    title: 'Engineer',
+    body: 'Program protein motion directly into enzymes, biosensors, allosteric switches, and responsive biomaterials.',
+  },
+];
+---
+
+<BaseLayout>
+  <!-- 1. Hero (Real WebGL Lysozyme 8DYZ Engine) -->
+  <ProteinHero />
+
+  <!-- 2. The Problem / Slate Overlapping Card (exact <Ticks /> bottom-left) -->
+  <section class="relative z-30 -mt-10 overflow-hidden rounded-t-[28px] bg-[#555661] text-white lg:rounded-t-[36px]">
+    <Ticks
+      class="absolute bottom-0 left-0 h-[280px] w-[420px] text-white/30"
+      origin="bottom-left"
+      scale={1.15}
+      fade={0.92}
+    />
+    <div class="page-container relative z-10 py-20 lg:py-32">
+      <div class="max-w-[1060px]">
+        <ReadingText class="font-display text-[clamp(30px,4.2vw,58px)] font-normal leading-[1.09] tracking-[-0.03em] text-white">
+          Yet this motion mostly remains invisible. We cannot understand protein function, engineer it, or correct it until we can see the motion — and predict it.
+        </ReadingText>
+      </div>
+
+      <div class="my-14 border-t border-white/15 lg:my-18" />
+
+      <div class="page-grid gap-y-12">
+        <AnimatedReveal class="col-span-4 lg:col-span-5">
+          <h3 class="text-[22px] font-normal tracking-[-0.015em] text-white lg:text-[26px]">
+            This gap is limiting.
+          </h3>
+          <div class="mt-6 space-y-5 text-[16px] leading-[1.6] text-white/82">
+            <p>
+              Most of our structural data, and the insights drawn from them, rest on static structures that hide this motion. Static structural biology has delivered extraordinary breakthroughs, including AlphaFold. But AlphaFold predicts form, not function.
+            </p>
+            <p>
+              We are building the methods stack to uncover this motion, more directly connecting structure and motion to function. These methods will enable us to answer new biological questions.
+            </p>
+          </div>
+        </AnimatedReveal>
+
+        <AnimatedReveal class="col-span-4 lg:col-span-6 lg:col-start-7" stagger={0.08}>
+          <div class="divide-y divide-white/15 border-b border-white/15">
+            {problemQuestions.map((q) => (
+              <div data-reveal-item class="flex items-start gap-8 py-6">
+                <span class="pt-1 font-mono text-[11px] tracking-[0.06em] text-white/55">
+                  {q.num}
+                </span>
+                <p class="text-[19px] font-normal leading-[1.35] tracking-[-0.015em] text-white lg:text-[21px]">
+                  {q.text}
+                </p>
+              </div>
+            ))}
+          </div>
+          <p class="mt-7 text-[16px] leading-[1.6] text-white/80">
+            Answering these questions requires data on how proteins move. The entire structure pipeline must be rebuilt. That work requires a new scientific organization built to address the whole stack.
+          </p>
+        </AnimatedReveal>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Full-Stack Draggable Pipeline Diagram (Exact real SVG + diagonal shader glow) -->
+  <section class="relative overflow-hidden bg-[#1a1c26] py-24 text-white lg:py-32">
+    <GlowingSticks
+      class="pointer-events-none absolute inset-0 h-full w-full opacity-90"
+      opacity={1}
+      interactive
+      label="WAVE"
+      objectPosition="100% 0%"
+    />
+    <div
+      class="pointer-events-none absolute inset-0"
+      style="background: linear-gradient(to bottom, #1a1c26 0%, rgba(26,28,38,0.18) 38%, rgba(26,28,38,0.52) 72%, #1a1c26 100%), radial-gradient(50% 45% at 50% 62%, rgba(102,59,227,0.22) 0%, transparent 100%);"
+    />
+
+    <div class="page-container relative z-10">
+      <div class="mx-auto max-w-[780px] text-center">
+        <h2 class="font-display text-[clamp(30px,4vw,52px)] font-normal leading-[1.09] tracking-[-0.03em] text-white">
+          Prism is making protein motion measurable, predictable, and actionable.
+        </h2>
+      </div>
+
+      <div class="mt-14 lg:mt-20">
+        <PipelineDiagram />
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Our Science / Capabilities (Light Rounded Overlap) -->
+  <section class="relative z-20 -mt-10 rounded-t-[28px] bg-surface-50 py-24 lg:rounded-t-[36px] lg:py-36">
+    <div class="page-container">
+      <div class="page-grid gap-y-12">
+        <div class="col-span-4 flex flex-col justify-between gap-10">
+          <div><span class="eyebrow-chip">OUR SCIENCE</span></div>
+          <div class="max-w-[340px]">
+            <p class="text-[16px] leading-[1.6] text-ink-600/85">
+              Having protein dynamics at our fingertips changes what we can ask of biology. We can learn what life’s essential molecules do, not just what they look like.
+            </p>
+            <a href="/science" class="btn-action-light group mt-6">
+              <span>Our Science</span>
+              <span class="arrow-badge" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="col-span-4 lg:col-span-8">
+          <h2 class="font-display text-[clamp(30px,4vw,52px)] font-normal leading-[1.08] tracking-[-0.03em] text-ink-700">
+            Prism is rebuilding the foundation of structural biology to transform how we{' '}
+            <span class="prism-gradient-text font-medium">
+              discover drugs, engineer biology, and understand disease.
+            </span>
+          </h2>
+
+          <div class="mt-14 divide-y divide-ink-700/12 border-t border-ink-700/12">
+            {capabilities.map((cap, idx) => (
+              <AnimatedReveal delay={idx * 0.06} class="py-8">
+                <div class="grid grid-cols-1 gap-3 sm:grid-cols-12 sm:items-baseline">
+                  <div class="sm:col-span-4 text-[24px] font-medium tracking-[-0.02em] text-ink-700">
+                    {cap.title}
+                  </div>
+                  <p class="sm:col-span-8 text-[17px] leading-[1.58] text-ink-600/80">
+                    {cap.body}
+                  </p>
+                </div>
+              </AnimatedReveal>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. What's Next 2x2 Bento Grid (Exact animated SVGs + <Ticks /> top-right) -->
+  <section class="relative overflow-hidden rounded-t-[28px] bg-[#1a1c26] py-24 text-white lg:rounded-t-[36px] lg:py-32">
+    <div class="page-container relative z-10">
+      <div class="page-grid gap-y-8 mb-14 lg:mb-16">
+        <div class="col-span-4">
+          <span class="eyebrow-chip eyebrow-chip-dark">WHAT'S NEXT</span>
+        </div>
+        <div class="col-span-4 lg:col-span-8">
+          <h2 class="font-display max-w-[740px] text-[clamp(30px,4vw,52px)] font-normal leading-[1.08] tracking-[-0.03em]">
+            Prism is opening the era of predictable, controllable protein function.
+          </h2>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:gap-5">
+        <!-- Engineering (Vibrant Purple #632bf0) -->
+        <div class="relative flex min-h-[380px] flex-col justify-between overflow-hidden rounded-[20px] bg-[#632bf0] p-8 text-white lg:min-h-[420px] lg:p-10">
+          <Ticks class="absolute right-0 top-0 h-[55%] w-[60%] text-white/32" origin="top-right" scale={1.1} fade={0.92} />
+          <svg viewBox="0 0 120 120" fill="none" aria-hidden="true" style="--line: rgb(255 255 255 / 55%); --guide: rgb(255 255 255 / 30%); --accent: #e0d8f9" class="graphic relative z-10 block h-24 w-24 lg:h-28 lg:w-28 shrink-0">
+            <circle cx="60" cy="60" r="55" stroke="var(--guide)" stroke-width="1" vector-effect="non-scaling-stroke" stroke-dasharray="0.5 5" stroke-linecap="round" class="graphic-dash" />
+            <circle cx="60" cy="60" r="32" stroke="var(--line)" stroke-width="1" vector-effect="non-scaling-stroke" />
+            <ellipse cx="60" cy="60" rx="32" ry="10.5" stroke="var(--line)" stroke-width="1" vector-effect="non-scaling-stroke" />
+            <ellipse cx="60" cy="60" rx="32" ry="32" stroke="var(--line)" stroke-width="1" vector-effect="non-scaling-stroke" class="graphic-tilt" />
+            <line x1="16" y1="60" x2="104" y2="60" stroke="var(--guide)" stroke-width="1" vector-effect="non-scaling-stroke" stroke-dasharray="0.5 5" stroke-linecap="round" class="graphic-dash" />
+            <line x1="60" y1="16" x2="60" y2="104" stroke="var(--guide)" stroke-width="1" vector-effect="non-scaling-stroke" stroke-dasharray="0.5 5" stroke-linecap="round" class="graphic-dash" />
+            <g class="graphic-register">
+              <g class="graphic-target" style="animation-delay:-0.0s">
+                <line x1="16" y1="16" x2="30" y2="16" stroke="var(--accent)" stroke-width="1.25" vector-effect="non-scaling-stroke" />
+                <line x1="16" y1="16" x2="16" y2="30" stroke="var(--accent)" stroke-width="1.25" vector-effect="non-scaling-stroke" />
+              </g>
+              <g class="graphic-target" style="animation-delay:-1.5s">
+                <line x1="104" y1="16" x2="90" y2="16" stroke="var(--accent)" stroke-width="1.25" vector-effect="non-scaling-stroke" />
+                <line x1="104" y1="16" x2="104" y2="30" stroke="var(--accent)" stroke-width="1.25" vector-effect="non-scaling-stroke" />
+              </g>
+              <g class="graphic-target" style="animation-delay:-3.0s">
+                <line x1="16" y1="104" x2="30" y2="104" stroke="var(--accent)" stroke-width="1.25" vector-effect="non-scaling-stroke" />
+                <line x1="16" y1="104" x2="16" y2="90" stroke="var(--accent)" stroke-width="1.25" vector-effect="non-scaling-stroke" />
+              </g>
+              <g class="graphic-target" style="animation-delay:-4.5s">
+                <line x1="104" y1="104" x2="90" y2="104" stroke="var(--accent)" stroke-width="1.25" vector-effect="non-scaling-stroke" />
+                <line x1="104" y1="104" x2="104" y2="90" stroke="var(--accent)" stroke-width="1.25" vector-effect="non-scaling-stroke" />
+              </g>
+            </g>
+          </svg>
+          <div class="relative z-10 mt-16 max-w-[460px]">
+            <h3 class="text-[28px] font-medium tracking-[-0.025em] lg:text-[32px]">Engineering</h3>
+            <p class="mt-3 text-[15px] leading-[1.55] text-white/85">
+              Engineer motion for biosensors, allosteric switches, enzymes, molecular logic, and responsive materials. Dynamics becomes something to design, not to observe.
+            </p>
+          </div>
+        </div>
+
+        <!-- Therapeutics (Obsidian #0f0f14) -->
+        <div class="relative flex min-h-[380px] flex-col justify-between overflow-hidden rounded-[20px] bg-[#0e1016] p-8 text-white lg:min-h-[420px] lg:p-10">
+          <Ticks class="absolute right-0 top-0 h-[55%] w-[60%] text-white/25" origin="top-right" scale={1.1} fade={0.92} />
+          <svg viewBox="0 0 120 120" fill="none" aria-hidden="true" style="--line: rgb(255 255 255 / 72%); --guide: rgb(255 255 255 / 30%); --accent: #a389ee" class="graphic relative z-10 block h-24 w-24 lg:h-28 lg:w-28 shrink-0">
+            <circle cx="60" cy="60" r="55" stroke="var(--guide)" stroke-width="1" vector-effect="non-scaling-stroke" stroke-dasharray="0.5 5" stroke-linecap="round" class="graphic-dash" />
+            <ellipse cx="62" cy="60" rx="40" ry="13" stroke="var(--guide)" stroke-width="1" vector-effect="non-scaling-stroke" stroke-dasharray="0.5 5" stroke-linecap="round" />
+            <path d="M 32.75 32.72 A 40 40 0 1 1 32.75 87.28" stroke="var(--line)" stroke-width="1" vector-effect="non-scaling-stroke" fill="none" />
+            <path d="M 41.52 40.9 A 28 28 0 1 1 41.52 79.1" stroke="var(--line)" stroke-width="1" vector-effect="non-scaling-stroke" fill="none" />
+            <g class="graphic-dock">
+              <circle cx="27" cy="60" r="9" stroke="var(--accent)" stroke-width="1.25" vector-effect="non-scaling-stroke" />
+              <ellipse cx="27" cy="60" rx="3.6" ry="9" stroke="var(--accent)" stroke-width="1" vector-effect="non-scaling-stroke" opacity=".6" />
+            </g>
+            <circle cx="62" cy="60" r="2.6" fill="var(--accent)" class="graphic-target" />
+          </svg>
+          <div class="relative z-10 mt-16 max-w-[460px]">
+            <h3 class="text-[28px] font-medium tracking-[-0.025em] lg:text-[32px]">Therapeutics</h3>
+            <p class="mt-3 text-[15px] leading-[1.55] text-white/75">
+              Design against specific functional states rather than a single structure. Improve selectivity between closely related targets. Control function through allostery.
+            </p>
+          </div>
+        </div>
+
+        <!-- Disease Variants (Pure White #ffffff) -->
+        <div class="relative flex min-h-[380px] flex-col justify-between overflow-hidden rounded-[20px] bg-white p-8 text-ink-700 lg:min-h-[420px] lg:p-10">
+          <Ticks class="absolute right-0 top-0 h-[55%] w-[60%] text-purple-500/35" origin="top-right" scale={1.1} fade={0.92} />
+          <svg viewBox="0 0 120 120" fill="none" aria-hidden="true" style="--line: rgb(26 30 42 / 75%); --guide: rgb(26 30 42 / 30%); --accent: #663be3" class="graphic relative z-10 block h-24 w-24 lg:h-28 lg:w-28 shrink-0">
+            <circle cx="60" cy="60" r="55" stroke="var(--guide)" stroke-width="1" vector-effect="non-scaling-stroke" stroke-dasharray="0.5 5" stroke-linecap="round" class="graphic-dash" />
+            <circle cx="60" cy="60" r="40" stroke="var(--guide)" stroke-width="1" vector-effect="non-scaling-stroke" stroke-dasharray="0.5 5" stroke-linecap="round" />
+            <path d="M 77.53 24.05 A 40 40 0 0 1 99.61 54.43" stroke="var(--line)" stroke-width="1" vector-effect="non-scaling-stroke" fill="none" />
+            <path d="M 92.36 83.51 A 40 40 0 0 1 55.82 99.78" stroke="var(--line)" stroke-width="1" vector-effect="non-scaling-stroke" fill="none" />
+            <path d="M 25.36 80 A 40 40 0 0 1 24.68 41.22" stroke="var(--line)" stroke-width="1" vector-effect="non-scaling-stroke" fill="none" />
+            <ellipse cx="60" cy="60" rx="40" ry="13" stroke="var(--guide)" stroke-width="1" vector-effect="non-scaling-stroke" stroke-dasharray="0.5 5" stroke-linecap="round" />
+            <g class="graphic-spin-fast">
+              <path d="M 90.64 34.29 A 40 40 0 0 1 100 60" stroke="var(--accent)" stroke-width="1.25" vector-effect="non-scaling-stroke" fill="none" />
+              <line x1="68" y1="60" x2="100" y2="60" stroke="var(--accent)" stroke-width="1.25" vector-effect="non-scaling-stroke" />
+            </g>
+            <circle cx="60" cy="60" r="6" stroke="var(--line)" stroke-width="1" vector-effect="non-scaling-stroke" />
+            <circle cx="60" cy="60" r="2.4" fill="var(--accent)" />
+          </svg>
+          <div class="relative z-10 mt-16 max-w-[460px]">
+            <h3 class="text-[28px] font-medium tracking-[-0.025em] lg:text-[32px]">Disease Variants</h3>
+            <p class="mt-3 text-[15px] leading-[1.55] text-ink-600/80">
+              Predict how a mutation changes a protein’s behavior rather than only its shape. Connect structural data to disease, where dysfunction often reflects a shift in dynamics.
+            </p>
+          </div>
+        </div>
+
+        <!-- Ecosystem (Deep Plum #281b45) -->
+        <div class="relative flex min-h-[380px] flex-col justify-between overflow-hidden rounded-[20px] bg-[#281b45] p-8 text-white lg:min-h-[420px] lg:p-10">
+          <Ticks class="absolute right-0 top-0 h-[55%] w-[60%] text-purple-200/28" origin="top-right" scale={1.1} fade={0.92} />
+          <svg viewBox="0 0 120 120" fill="none" aria-hidden="true" style="--line: rgb(255 255 255 / 72%); --guide: rgb(255 255 255 / 30%); --accent: #a389ee" class="graphic relative z-10 block h-24 w-24 lg:h-28 lg:w-28 shrink-0">
+            <circle cx="60" cy="60" r="55" stroke="var(--guide)" stroke-width="1" vector-effect="non-scaling-stroke" stroke-dasharray="0.5 5" stroke-linecap="round" class="graphic-dash" />
+            <line x1="64.95" y1="64.95" x2="74.14" y2="74.14" stroke="var(--line)" stroke-width="1" vector-effect="non-scaling-stroke" />
+            <line x1="74.14" y1="74.14" x2="96.82" y2="75.63" stroke="var(--line)" stroke-width="1" vector-effect="non-scaling-stroke" />
+            <line x1="74.14" y1="74.14" x2="75.63" y2="96.82" stroke="var(--line)" stroke-width="1" vector-effect="non-scaling-stroke" />
+            <line x1="55.05" y1="64.95" x2="45.86" y2="74.14" stroke="var(--line)" stroke-width="1" vector-effect="non-scaling-stroke" />
+            <line x1="45.86" y1="74.14" x2="44.37" y2="96.82" stroke="var(--line)" stroke-width="1" vector-effect="non-scaling-stroke" />
+            <line x1="45.86" y1="74.14" x2="23.18" y2="75.63" stroke="var(--line)" stroke-width="1" vector-effect="non-scaling-stroke" />
+            <line x1="55.05" y1="55.05" x2="45.86" y2="45.86" stroke="var(--line)" stroke-width="1" vector-effect="non-scaling-stroke" />
+            <line x1="45.86" y1="45.86" x2="23.18" y2="44.37" stroke="var(--line)" stroke-width="1" vector-effect="non-scaling-stroke" />
+            <line x1="45.86" y1="45.86" x2="44.37" y2="23.18" stroke="var(--line)" stroke-width="1" vector-effect="non-scaling-stroke" />
+            <line x1="64.95" y1="55.05" x2="74.14" y2="45.86" stroke="var(--line)" stroke-width="1" vector-effect="non-scaling-stroke" />
+            <line x1="74.14" y1="45.86" x2="75.63" y2="23.18" stroke="var(--line)" stroke-width="1" vector-effect="non-scaling-stroke" />
+            <line x1="74.14" y1="45.86" x2="96.82" y2="44.37" stroke="var(--line)" stroke-width="1" vector-effect="non-scaling-stroke" />
+            <circle cx="96.82" cy="75.63" r="3.4" fill="var(--accent)" class="graphic-breathe" style="animation-delay:-0.0s" />
+            <circle cx="75.63" cy="96.82" r="3.4" fill="var(--accent)" class="graphic-breathe" style="animation-delay:-0.8s" />
+            <circle cx="44.37" cy="96.82" r="3.4" fill="var(--accent)" class="graphic-breathe" style="animation-delay:-1.7s" />
+            <circle cx="23.18" cy="75.63" r="3.4" fill="var(--accent)" class="graphic-breathe" style="animation-delay:-2.5s" />
+            <circle cx="23.18" cy="44.37" r="3.4" fill="var(--accent)" class="graphic-breathe" style="animation-delay:-3.4s" />
+            <circle cx="44.37" cy="23.18" r="3.4" fill="var(--accent)" class="graphic-breathe" style="animation-delay:-4.2s" />
+            <circle cx="75.63" cy="23.18" r="3.4" fill="var(--accent)" class="graphic-breathe" style="animation-delay:-5.1s" />
+            <circle cx="96.82" cy="44.37" r="3.4" fill="var(--accent)" class="graphic-breathe" style="animation-delay:-5.9s" />
+            <circle cx="60" cy="60" r="7" stroke="var(--line)" stroke-width="1" vector-effect="non-scaling-stroke" />
+            <circle cx="60" cy="60" r="3" stroke="var(--accent)" stroke-width="1.25" vector-effect="non-scaling-stroke" />
+          </svg>
+          <div class="relative z-10 mt-16 max-w-[460px]">
+            <h3 class="text-[28px] font-medium tracking-[-0.025em] lg:text-[32px]">Ecosystem</h3>
+            <p class="mt-3 text-[15px] leading-[1.55] text-white/78">
+              Continuous innovation that will raise questions we haven’t yet learned to ask. By bridging technology and biological questions, we can ask ambitious questions and co-develop the needed methods.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Featured Research (Exact borderless 3-column hairline grid matching live site) -->
+  <section class="relative z-10 bg-surface-50 py-24 lg:py-32">
+    <div class="page-container">
+      <div class="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+        <span class="eyebrow-chip">FEATURED RESEARCH</span>
+        <a href="/research" class="btn-action-light group w-fit">
+          <span>View all research</span>
+          <span class="arrow-badge" aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <!-- Hero Featured Article -->
+      <article class="mt-10 border-t-[1.5px] border-purple-500 pt-10 pb-16">
+        <div class="page-grid gap-y-8">
+          <div class="col-span-4 lg:col-span-8">
+            <div class="mb-5 flex flex-wrap items-center gap-4 font-mono text-[11px] uppercase tracking-[0.08em] text-ink-400">
+              <span>{featuredMain.tags[0]}</span>
+              <span>{featuredMain.date}</span>
+            </div>
+            <h3 class="font-display max-w-[740px] text-[clamp(30px,4vw,52px)] font-normal leading-[1.06] tracking-[-0.03em] text-ink-700">
+              <a href={`/research/${featuredMain.slug}`} class="hover:text-purple-600 transition-colors">
+                {featuredMain.title}
+              </a>
+            </h3>
+          </div>
+          <div class="col-span-4 lg:col-span-4 flex flex-col justify-between gap-8">
+            <p class="text-[16px] leading-[1.58] text-ink-600/80">
+              An ensemble dataset of over 60,000 structures. Applying qFit to re-refined PDB entries better than 2 Å to recover latent conformational heterogeneity at scale — the largest dataset of experimentally derived ensemble models. DOI: {featuredMain.doi}
+            </p>
+            <div>
+              <a href={`/research/${featuredMain.slug}`} class="btn-read-more group">
+                <span>Read more</span>
+                <span class="arrow-badge" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3 Borderless Hairline-Divided Columns -->
+      <div class="grid grid-cols-1 border-t border-ink-700/10 md:grid-cols-3 md:divide-x md:divide-ink-700/10">
+        {featuredSecondary.map((item, i) => (
+          <article class={`group pt-8 pb-6 flex flex-col justify-between gap-6 ${i === 0 ? 'md:pr-8' : i === 1 ? 'md:px-8' : 'md:pl-8'}`}>
+            <div>
+              <div class="mb-4 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[10px] uppercase tracking-[0.08em] text-ink-400">
+                <span>{item.tags.join(', ')}</span>
+                <span>{item.date}</span>
+              </div>
+              <h4 class="text-[22px] font-normal leading-[1.24] tracking-[-0.02em] text-ink-700 group-hover:text-purple-600 transition-colors lg:text-[24px]">
+                <a href={`/research/${item.slug}`}>{item.title}</a>
+              </h4>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

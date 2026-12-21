@@ -1,0 +1,17 @@
+---
+interface Props {
+  class?: string;
+  delay?: number;
+  stagger?: number;
+}
+
+const { class: className = '', delay = 0, stagger = 0.05 } = Astro.props;
+---
+
+<animated-reveal class={className} data-delay={delay} data-stagger={stagger}>
+  <slot />
+</animated-reveal>
+
+<script>
+  import '../scripts/animated-reveal';
+</script>

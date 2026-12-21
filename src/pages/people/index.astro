@@ -1,0 +1,111 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import GlowingSticks from '../../components/GlowingSticks.astro';
+import { PEOPLE, PEOPLE_GROUPS } from '../../data/people';
+
+const groupId = (g: string) => g.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+---
+
+<BaseLayout title="People | Prism" darkHeader>
+  <!-- Dark Diagonal Shader Hero Banner (exact match to live site) -->
+  <section class="relative overflow-hidden bg-[#1a1c26] pt-36 pb-28 text-white lg:pt-44 lg:pb-36">
+    <GlowingSticks
+      class="pointer-events-none absolute inset-0 h-full w-full"
+      opacity={1}
+      interactive
+      label="WAVE"
+    />
+    <div
+      class="pointer-events-none absolute inset-0"
+      style="background: linear-gradient(to bottom, #1a1c26 0%, rgba(26,28,38,0.22) 55%, rgba(26,28,38,0.08) 100%);"
+    />
+    <div class="page-container relative z-10">
+      <div class="page-grid gap-y-8 items-start">
+        <div class="col-span-4 lg:col-span-3">
+          <span class="eyebrow-chip eyebrow-chip-dark">PEOPLE</span>
+        </div>
+        <div class="col-span-4 lg:col-span-9">
+          <h1 class="font-display text-[clamp(48px,6.8vw,92px)] font-normal leading-[0.98] tracking-[-0.04em] text-white">
+            Our Members
+          </h1>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rounded White Directory Body -->
+  <section class="relative z-20 -mt-10 rounded-t-[28px] bg-white py-16 text-ink-700 lg:rounded-t-[36px] lg:py-24">
+    <div class="page-container">
+      <div class="page-grid gap-y-12">
+        <!-- Sticky Left Group Nav with square indicator bullets -->
+        <aside class="col-span-4 lg:col-span-3">
+          <nav class="lg:sticky lg:top-28 flex flex-col gap-3">
+            {PEOPLE_GROUPS.map((g, i) => (
+              <a
+                href={`#${groupId(g)}`}
+                class={`group inline-flex items-center gap-3 text-[15px] transition-colors ${
+                  i === 0 ? 'text-ink-700 font-medium' : 'text-ink-400 hover:text-ink-700'
+                }`}
+              >
+                <span
+                  aria-hidden="true"
+                  class={`inline-block h-2 w-2 shrink-0 rounded-[1px] transition-colors ${
+                    i === 0 ? 'bg-purple-600' : 'bg-border-strong group-hover:bg-purple-500'
+                  }`}
+                />
+                <span>{g}</span>
+              </a>
+            ))}
+          </nav>
+        </aside>
+
+        <!-- 3-Column Real Portrait Grid -->
+        <div class="col-span-4 lg:col-span-9 space-y-20">
+          {PEOPLE_GROUPS.map((group) => {
+            const members = PEOPLE.filter((p) => p.group === group);
+            return (
+              <div id={groupId(group)} class="scroll-mt-28">
+                <h2 class="font-display text-[clamp(30px,3.2vw,42px)] font-normal tracking-[-0.03em] text-ink-700 mb-8">
+                  {group}
+                </h2>
+                <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                  {members.map((person) => (
+                    <div class="group relative overflow-hidden rounded-2xl bg-surface-50">
+                      {person.orcid && (
+                        <a
+                          href={`https://orcid.org/${person.orcid}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`${person.name} ORCID`}
+                          class="absolute right-3 top-3 z-20 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-purple-600 font-mono text-[11px] font-medium leading-none text-white shadow-md transition-colors hover:bg-purple-700"
+                        >
+                          iD
+                        </a>
+                      )}
+                      <a href={`/people/${person.slug}`} class="block">
+                        <div class="relative aspect-[7/8] w-full overflow-hidden rounded-2xl bg-purple-50">
+                          <img
+                            src={person.photo}
+                            alt={person.name}
+                            class="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                            loading="lazy"
+                          />
+                        </div>
+                        <div class="pt-4 pb-2 px-1">
+                          <h3 class="text-[18px] font-medium text-ink-700 transition-colors group-hover:text-purple-600">
+                            {person.name}
+                          </h3>
+                          <p class="mt-0.5 text-[14px] text-ink-400">{person.role}</p>
+                        </div>
+                      </a>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

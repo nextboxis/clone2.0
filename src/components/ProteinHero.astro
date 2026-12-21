@@ -1,0 +1,113 @@
+---
+import ReadingText from './ReadingText.astro';
+---
+
+<protein-hero data-protein-armed class="group/hero relative block">
+  <div
+    data-protein-track
+    class="relative overflow-clip"
+    style="background: linear-gradient(180deg, #fdfbff 0%, #ede6fa 52%, #d9cff9 100%); --protein-travel: 200svh;"
+  >
+    <div
+      data-protein-opening
+      class="relative isolate h-[100svh] overflow-hidden"
+    >
+      <!-- Real Prism WebGL 3D Lysozyme (8DYZ) Mount + Poster Fallback -->
+      <div
+        data-protein-mount
+        class="absolute inset-0 z-0 will-change-transform"
+        style="--protein-push: 0px;"
+      >
+        <img
+          data-protein-poster
+          src="/assets/3d/protein-poster.webp"
+          alt="Lysozyme 8DYZ volumetric protein dynamics"
+          class="hidden h-full w-full object-cover"
+        />
+      </div>
+
+      <!-- Opening center target rect (measured by real engine) -->
+      <div
+        data-protein-stage
+        class="pointer-events-none absolute top-[94%] left-1/2 h-[150vw] w-[150vw] -translate-x-1/2 -translate-y-1/2 lg:top-[104%] lg:h-[103svh] lg:w-[103svh]"
+      />
+
+      <!-- Clean Headline (exact match: animated entrance on load, lifts on scroll) -->
+      <div
+        data-protein-title
+        class="pointer-events-none relative z-10 px-4 pt-28 text-center lg:pt-36"
+      >
+        <h1 class="hero-title-animate font-display text-[clamp(48px,7.2vw,108px)] font-normal leading-[0.98] tracking-[-0.04em] text-ink-700">
+          Unlocking
+          <br />
+          Protein{' '}
+          <span
+            class="bg-clip-text text-transparent"
+            style="background-image: linear-gradient(90deg, #7b49ff 0%, #af9cec 100%);"
+          >
+            Dynamics
+          </span>
+        </h1>
+      </div>
+    </div>
+
+    <!-- Scroll-Revealed Reading Stage -->
+    <div
+      data-protein-reading
+      class="pointer-events-none relative h-[100svh]"
+    >
+      <div
+        data-protein-slot
+        class="pointer-events-none absolute top-[26%] left-1/2 h-[min(72vw,44svh)] w-[min(72vw,44svh)] -translate-x-1/2 -translate-y-1/2 lg:top-[52%] lg:left-[25%] lg:h-[62svh] lg:w-[62svh]"
+      />
+
+      <div class="absolute inset-x-0 top-1/2 bottom-0 flex flex-col justify-center px-6 lg:inset-0 lg:px-12">
+        <div class="mx-auto w-full max-w-[1440px]">
+          <div class="grid grid-cols-4 lg:grid-cols-12 lg:items-center">
+            <div class="col-span-4 lg:col-span-5 lg:col-start-7">
+              <ReadingText
+                driven
+                class="pointer-events-auto text-[clamp(26px,3vw,42px)] font-normal leading-[1.16] tracking-[-0.025em] text-ink-700"
+              >
+                Proteins are always moving. They wiggle. They jiggle. They interact with their surroundings. This movement drives their function.
+              </ReadingText>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p
+        data-protein-caption
+        class="pointer-events-none absolute z-10 hidden whitespace-nowrap text-[12px] text-text-muted opacity-0 lg:block"
+      >
+        Lysozyme, from{' '}
+        <a
+          href="https://www.rcsb.org/structure/8DYZ"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="pointer-events-auto underline decoration-ink-600/35 underline-offset-3 hover:text-purple-600"
+        >
+          PDB 8DYZ
+        </a>
+        . Motion is illustrative.
+      </p>
+
+      <!-- Left Vertical Scroll Progress Bar (matches live site) -->
+      <div
+        aria-hidden="true"
+        data-protein-mark
+        class="absolute bottom-6 left-1/2 hidden h-1 w-16 -translate-x-1/2 overflow-hidden rounded-full bg-border-soft opacity-0 lg:top-1/2 lg:bottom-auto lg:left-12 lg:block lg:h-16 lg:w-1 lg:translate-x-0 lg:-translate-y-1/2"
+      >
+        <span
+          data-protein-progress
+          class="block h-full w-full origin-top rounded-full bg-ink-700"
+          style="transform: scaleY(var(--protein-progress, 0));"
+        />
+      </div>
+    </div>
+  </div>
+</protein-hero>
+
+<script>
+  import '../scripts/protein-hero';
+</script>

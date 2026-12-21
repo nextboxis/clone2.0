@@ -1,0 +1,470 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Lay Grotesk";
+  src: url("/assets/fonts/lay-grotesk/LayGrotesk-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Lay Grotesk";
+  src: url("/assets/fonts/lay-grotesk/LayGrotesk-Medium.woff2") format("woff2");
+  font-weight: 500 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "FT Polar Mono";
+  src: url("/assets/fonts/ft-polar-mono/FTPolarMono-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --color-black: #000000;
+  --color-white: #ffffff;
+  --color-surface-0: #ffffff;
+  --color-surface-50: #f7f7fb;
+  --color-surface-100: #f3f3f5;
+  --color-surface-200: #ebecf4;
+  --color-ink-400: #5e616b;
+  --color-ink-500: #555661;
+  --color-ink-600: #2e323e;
+  --color-ink-700: #1a1e2a;
+  --color-ink-800: #1a1c26;
+  --color-ink-900: #0e1016;
+  --color-purple-50: #f7f5fe;
+  --color-purple-100: #e0d8f9;
+  --color-purple-200: #af9cec;
+  --color-purple-300: #a389ee;
+  --color-purple-400: #9763ff;
+  --color-purple-500: #7b49ff;
+  --color-purple-600: #663be3;
+  --color-purple-700: #4b31a2;
+  --color-purple-800: #2d2644;
+  --color-border-soft: rgba(26, 30, 42, 0.1);
+  --color-border-strong: rgba(26, 30, 42, 0.2);
+  --color-border-on-dark: rgba(255, 255, 255, 0.2);
+  --color-divider: rgba(46, 50, 62, 0.12);
+  --color-divider-on-dark: rgba(255, 255, 255, 0.12);
+  --color-text-muted: rgba(46, 50, 62, 0.72);
+  --color-text-on-dark-dim: rgba(255, 255, 255, 0.42);
+  --color-text-on-dark-muted: rgba(255, 255, 255, 0.56);
+  --color-text-on-dark-soft: rgba(255, 255, 255, 0.74);
+  --color-text-on-dark-strong: rgba(255, 255, 255, 0.92);
+
+  --font-sans: "Lay Grotesk", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "FT Polar Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --ease-reveal: cubic-bezier(0.23, 1, 0.32, 1);
+  --spacing: 0.25rem;
+}
+
+:root {
+  --layout-max-w: 1600;
+  --layout-min-w: 375;
+  --page-gutter: 16px;
+  --page-gap: 16px;
+  --protein-travel: 250svh;
+  --reading-unread: 0.3;
+  --reading-span: 0.85;
+  --reading-fade: 0.12;
+  --announcement-height: 0px;
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --page-gutter: 48px;
+    --page-gap: 20px;
+  }
+}
+
+@layer base {
+  html {
+    background-color: var(--color-surface-50);
+    color: var(--color-ink-700);
+    font-family: var(--font-sans);
+    scroll-behavior: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  body {
+    min-height: 100svh;
+    overflow-x: clip;
+    background-color: var(--color-surface-50);
+    color: var(--color-ink-700);
+  }
+
+  html[data-grabbing] {
+    cursor: grabbing !important;
+    user-select: none;
+  }
+
+  glowing-sticks {
+    display: block;
+    overflow: hidden;
+  }
+
+  glowing-sticks canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 700ms var(--ease-reveal);
+  }
+
+  glowing-sticks[data-sticks-ready] canvas {
+    opacity: 1;
+  }
+
+  glowing-sticks [data-sticks-label] {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.92);
+    transition: opacity 220ms var(--ease-reveal);
+    pointer-events: none;
+  }
+
+  glowing-sticks[data-sticks-label] [data-sticks-label] {
+    opacity: 1;
+  }
+
+  animated-reveal {
+    display: block;
+  }
+
+  ticks-canvas {
+    display: block;
+    pointer-events: none;
+  }
+}
+
+/* Signature Prism Gradient Text */
+.prism-gradient-text {
+  background: linear-gradient(90deg, #7b49ff 0%, #af9cec 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.prism-gradient-text-light {
+  background: linear-gradient(90deg, #c8bcff 0%, #9a7dff 55%, #7b49ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Editorial 12-Column Grid */
+.page-container {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: var(--page-gutter);
+}
+
+.page-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: var(--page-gap);
+}
+
+@media (min-width: 1024px) {
+  .page-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+}
+
+/* Typography Utilities */
+.font-display {
+  font-family: var(--font-sans);
+  letter-spacing: -0.035em;
+  line-height: 1.03;
+}
+
+.eyebrow-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 4px;
+  background: rgba(235, 236, 244, 0.85);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-ink-600);
+}
+
+.eyebrow-chip::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 1px;
+  background: var(--color-purple-600);
+  flex-shrink: 0;
+}
+
+.eyebrow-chip-dark {
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.eyebrow-chip-dark::before {
+  background: var(--color-purple-400);
+}
+
+/* Hairlines */
+.hairline-dashed {
+  border-top: 1px dashed rgba(46, 50, 62, 0.18);
+}
+
+/* Floating Rounded-Rect Navbar (matches live prismscience.org) */
+.nav-bar-light {
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(26, 30, 42, 0.08);
+  box-shadow: 0 10px 32px rgba(26, 28, 38, 0.08), 0 1px 2px rgba(26, 28, 38, 0.04);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.nav-bar-dark {
+  background: rgba(26, 28, 38, 0.76);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+/* Exact Action Buttons */
+.btn-prism-rect {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: linear-gradient(135deg, #7b49ff 0%, #4b31a2 100%);
+  color: #fff;
+  transition: transform 200ms var(--ease-reveal), filter 200ms var(--ease-reveal), box-shadow 200ms var(--ease-reveal);
+  cursor: pointer;
+}
+
+.btn-prism-rect:hover {
+  filter: brightness(1.08);
+  box-shadow: 0 6px 20px rgba(102, 59, 227, 0.32);
+}
+
+.btn-action-light {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 6px 6px 16px;
+  border-radius: 8px;
+  background: #ffffff;
+  border: 1px solid rgba(26, 30, 42, 0.08);
+  color: var(--color-ink-700);
+  font-size: 14px;
+  font-weight: 400;
+  box-shadow: 0 2px 10px rgba(26, 28, 38, 0.04);
+  transition: transform 200ms var(--ease-reveal), border-color 200ms var(--ease-reveal), box-shadow 200ms var(--ease-reveal);
+}
+
+.btn-action-light:hover {
+  border-color: rgba(102, 59, 227, 0.35);
+  box-shadow: 0 6px 20px rgba(26, 28, 38, 0.08);
+  transform: translateY(-1px);
+}
+
+.btn-action-dark {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 6px 6px 16px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 400;
+  transition: transform 200ms var(--ease-reveal), border-color 200ms var(--ease-reveal), background-color 200ms var(--ease-reveal);
+}
+
+.btn-action-dark:hover {
+  background: rgba(255, 255, 255, 0.11);
+  border-color: rgba(151, 99, 255, 0.5);
+  transform: translateY(-1px);
+}
+
+.arrow-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #7b49ff 0%, #663be3 100%);
+  color: #ffffff;
+  transition: transform 200ms var(--ease-reveal);
+}
+
+.group:hover .arrow-badge {
+  transform: translate(1px, -1px);
+}
+
+/* Ghost link button (Read more on Featured Research) */
+.btn-read-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  color: var(--color-ink-700);
+  transition: color 200ms ease;
+}
+
+.btn-read-more:hover {
+  color: var(--color-purple-600);
+}
+
+/* Corner Shader Fade Mask */
+.sticks-mask-tr {
+  -webkit-mask-image: radial-gradient(ellipse 92% 92% at 100% 0%, #000 22%, transparent 78%);
+  mask-image: radial-gradient(ellipse 92% 92% at 100% 0%, #000 22%, transparent 78%);
+}
+
+/* Pipeline Diagram Cursor States */
+pipeline-diagram svg [data-plate] {
+  cursor: grab;
+}
+
+pipeline-diagram svg [data-plate][data-dragging] {
+  cursor: grabbing;
+}
+
+/* Exact Bento SVG Graphic Keyframes (extracted from prismscience.org) */
+@keyframes graphic-dash { to { stroke-dashoffset: -120px; } }
+@keyframes graphic-target { 0%, to { opacity: 0.45; } 50% { opacity: 1; } }
+@keyframes graphic-breathe { 0%, to { opacity: 0.35; } 50% { opacity: 1; } }
+@keyframes graphic-shift { 0%, to { transform: translate(-7px); } 50% { transform: translate(7px); } }
+@keyframes graphic-spin { 0% { transform: rotate(0); } to { transform: rotate(360deg); } }
+@keyframes graphic-tilt { 0%, to { transform: scaleX(1); } 50% { transform: scaleX(0.08); } }
+@keyframes graphic-register { 0%, to { transform: scale(1); } 50% { transform: scale(0.955); } }
+@keyframes graphic-dock { 0%, to { transform: translate(0); } 50% { transform: translate(9px); } }
+@keyframes prism-cut-sm { 0% { transform: scale(0); } 48%, to { transform: scale(1); } }
+@keyframes prism-cut-lg { 0%, 42% { transform: scale(0); } to { transform: scale(1); } }
+
+.graphic-dash { animation: 40s linear infinite graphic-dash; }
+.graphic-target { animation: 5s ease-in-out infinite graphic-target; }
+.graphic-breathe { animation: 7s ease-in-out infinite graphic-breathe; }
+.graphic-shift { animation: 7s ease-in-out infinite graphic-shift; }
+.graphic-dock { animation: 7s ease-in-out infinite graphic-dock; }
+.graphic-tilt,
+.graphic-register,
+.graphic-spin,
+.graphic-spin-r,
+.graphic-spin-fast {
+  transform-box: view-box;
+  transform-origin: 60px 60px;
+}
+.graphic-tilt { animation: 13s ease-in-out infinite graphic-tilt; }
+.graphic-register { animation: 7s ease-in-out infinite graphic-register; }
+.graphic-spin { animation: 48s linear infinite graphic-spin; }
+.graphic-spin-r { animation: 20s linear infinite reverse graphic-spin; }
+.graphic-spin-fast { animation: 16s linear infinite graphic-spin; }
+
+/* Hero Headline On-Load Entrance Animation */
+@keyframes hero-title-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero-title-animate {
+  animation: hero-title-in 900ms var(--ease-reveal) both;
+}
+
+/* Explicit opt-in reduced motion */
+html[data-reduce-motion] .graphic * {
+  animation: none !important;
+}
+html[data-reduce-motion] glowing-sticks canvas {
+  opacity: 1;
+  transition: none;
+}
+
+/* Protein Hero (exact live structure) */
+protein-hero {
+  display: block;
+  position: relative;
+}
+
+protein-hero[data-protein-armed] [data-protein-track] {
+  height: calc(100svh + var(--protein-travel, 250svh));
+}
+
+protein-hero[data-protein-armed] [data-protein-opening] {
+  position: sticky;
+  top: 0;
+  overflow: visible;
+}
+
+protein-hero[data-protein-armed] [data-protein-reading] {
+  position: sticky;
+  top: 0;
+  margin-top: -100svh;
+}
+
+protein-hero [data-protein-mount] {
+  opacity: 0;
+  transition: opacity 900ms var(--ease-reveal);
+}
+
+protein-hero[data-protein-ready] [data-protein-mount],
+protein-hero[data-protein-fallback] [data-protein-mount] {
+  opacity: 1;
+}
+
+protein-hero[data-protein-fallback] [data-protein-poster] {
+  display: block !important;
+}
+
+/* Rich Text */
+.rich-text {
+  color: var(--color-ink-600);
+  font-size: 18px;
+  line-height: 1.65;
+}
+
+.rich-text h2 {
+  font-size: clamp(26px, 2.6vw, 34px);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  color: var(--color-ink-700);
+  margin-top: 2.2em;
+  margin-bottom: 0.7em;
+}
+
+.rich-text p {
+  margin-bottom: 1.25em;
+}
+
+.rich-text a {
+  color: var(--color-purple-600);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
